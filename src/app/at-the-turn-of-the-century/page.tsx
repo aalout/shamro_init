@@ -12,21 +12,8 @@ const individualPaySrc =
 const groupPaySrc =
   "https://auth.robokassa.ru/Merchant/PaymentForm/FormSS.if?EncodedInvoiceId=E5fho7TOzkmi8-I51Ni_dw";
 
-const clubPaySrc: string | undefined = undefined;
-
-const contactNote = (
-  <>
-    Форма оплаты появится здесь после подключения виджета. Пока можно написать в{" "}
-    <a href={telegramHref} target="_blank" rel="noopener noreferrer">
-      Telegram
-    </a>{" "}
-    или{" "}
-    <a href={maxHref} target="_blank" rel="noopener noreferrer">
-      MAX
-    </a>
-    .
-  </>
-);
+const clubPaySrc =
+  "https://auth.robokassa.ru/Merchant/PaymentForm/FormSS.if?EncodedInvoiceId=S5rnxxVCrE2o0c4CQ5cbuA";
 
 export default function AtTheTurnPage() {
   return (
@@ -59,7 +46,6 @@ export default function AtTheTurnPage() {
           label: "Участие в клубе",
           detail: "2 000 ₽ в месяц",
           paySrc: clubPaySrc,
-          note: contactNote,
         },
       ]}
     >
