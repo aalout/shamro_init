@@ -2,19 +2,20 @@
 
 import React from 'react';
 
-export default function RobokassaPay({ src }: { src: string }) {
+export default function RobokassaPay({
+  src,
+  frameClassName,
+}: {
+  src: string;
+  frameClassName?: string;
+}) {
   return (
     <div>
       <iframe
-        width="auto"
-        height="auto"
-        style={{
-          border: '0',
-          width: 'auto',
-          height: 'auto',
-          overflow: 'hidden',
-          backgroundColor: 'transparent',
-        }}
+        title="Оплата"
+        scrolling="no"
+        className={frameClassName}
+        style={{ border: 0, backgroundColor: "transparent" }}
         src={src}
       />
     </div>
