@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, useState, type ReactNode } from "react";
+import { Fragment, useRef, useState, type ReactNode } from "react";
 import Image, { type StaticImageData } from "next/image";
 import styles from "./ProjectPage.module.scss";
 import RobokassaPay from "../RobokassaPay";
@@ -113,9 +113,9 @@ export function ProjectPage({
                 const isMounted = mountedAction === action.id;
 
                 return (
+                  <Fragment key={action.id}>
                   <div
                     className={`${styles.paymentCard} ${isOpen ? styles.paymentCardActive : ""}`}
-                    key={action.id}
                   >
                     <button
                       className={styles.paymentButton}
@@ -128,7 +128,6 @@ export function ProjectPage({
                         <span className={styles.paymentDetail}>{action.detail}</span>
                       ) : null}
                     </button>
-                    {action.aside ? <div className={styles.actionAside}>{action.aside}</div> : null}
                     <div
                       className={`${styles.paymentWidget} ${isOpen ? styles.paymentWidgetOpen : ""}`}
                     >
@@ -143,6 +142,8 @@ export function ProjectPage({
                       </div>
                     </div>
                   </div>
+                  {action.aside ? <div className={styles.actionAside}>{action.aside}</div> : null}
+                  </Fragment>
                 );
               })}
             </div>
