@@ -3,6 +3,7 @@ import Image, { type StaticImageData } from "next/image";
 import type { CSSProperties } from "react";
 import styles from "./ProjectShowcase.module.scss";
 import Arrow from "./images/arrow.svg";
+import { AgeMark } from "../AgeMark";
 
 export type ShowcaseCard = {
   href: string;
@@ -20,12 +21,16 @@ type ProjectShowcaseProps = {
   title: string;
   cards: ShowcaseCard[];
   compact?: boolean;
+  ageRestricted?: boolean;
 };
 
-export function ProjectShowcase({ title, cards, compact = false }: ProjectShowcaseProps) {
+export function ProjectShowcase({ title, cards, compact = false, ageRestricted = false }: ProjectShowcaseProps) {
   return (
     <section className={`${styles.root} ${compact ? styles.compact : ""}`}>
-      <h2 className={styles.title}>{title}</h2>
+      <h2 className={styles.title}>
+        {title}
+        {ageRestricted ? <AgeMark placement="card" /> : null}
+      </h2>
       {cards.map((card) => {
         const style: CardStyle | undefined = card.image
           ? {

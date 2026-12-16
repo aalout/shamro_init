@@ -1,7 +1,9 @@
 import fs from "fs";
 import path from "path";
 import type { Metadata } from "next";
+import Link from "next/link";
 import { ProjectPage } from "@/components/ProjectPage";
+import { AgeMark } from "@/components/AgeMark";
 
 export const metadata: Metadata = {
   title: "Ведение онлайн-групп — Андрей Шамро",
@@ -22,18 +24,25 @@ export default function LeadingOnlineGroupsPage() {
   return (
     <ProjectPage
       title="Ведение онлайн-групп. Методические рекомендации для ведущего"
+      beforeActions={<AgeMark />}
+      stackActions
       actions={[
+        {
+          id: "buy",
+          label: "Купить книгу",
+          paySrc: bookPaySrc,
+          note: "Форма оплаты появится на этой кнопке, когда будет подключен виджет Робокассы. После оплаты ссылка на полную версию книги в формате PDF придёт на указанную почту.",
+          aside: (
+            <Link href="/oferta-knigi">
+              Условия покупки — в оферте об электронных изданиях
+            </Link>
+          ),
+        },
         {
           id: "preview",
           label: "Читать ознакомительный фрагмент",
           href: previewHref,
           note: "Ознакомительный фрагмент готовится к публикации: страница об авторе, оглавление и один раздел.",
-        },
-        {
-          id: "buy",
-          label: "Купить книгу",
-          paySrc: bookPaySrc,
-          note: "Форма оплаты появится на этой кнопке после открытия магазина в Робокассе. После оплаты ссылка на полную версию книги в формате PDF придёт на указанную почту.",
         },
       ]}
     >

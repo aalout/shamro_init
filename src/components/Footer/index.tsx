@@ -26,9 +26,8 @@ export default function Footer() {
           <a href="/assets/docs/Политика_конфиденциальности_ИП_Шамро.pdf" target="_blank" rel="noopener noreferrer">
             <p>Политика конфиденциальности</p>
           </a>
-          <a href="/assets/docs/Оферта_ИП_Шамро.pdf" target="_blank" rel="noopener noreferrer">
-            <p>Договор публичной оферты</p>
-          </a>
+          <Link href="/public_offer"><p>Оферта об оказании услуг</p></Link>
+          <Link href="/oferta-knigi"><p>Оферта о продаже электронных изданий</p></Link>
         </div>
     </footer>
   );

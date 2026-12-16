@@ -30,6 +30,7 @@ export default function Home() {
       <ProjectShowcase
         title="Книги и методические пособия"
         compact
+        ageRestricted
         cards={[
           {
             href: "/books/leading-online-groups",

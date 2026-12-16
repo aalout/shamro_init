@@ -43,6 +43,11 @@
     }
 }
 
+.paymentCardsStack {
+    grid-template-columns: minmax(0, 460px);
+    justify-content: start;
+}
+
 .paymentCard {
     width: 100%;
     border: 6px solid rgb(57, 53, 47);
@@ -83,6 +88,19 @@
     line-height: 1.2;
 
     &:hover {
+        color: rgb(255, 255, 255);
+    }
+}
+
+.actionAside {
+    padding: 0 16px 16px;
+    text-align: center;
+    font-family: "Rubik medium";
+    font-size: 16px;
+    line-height: 1.4;
+    color: rgba(212, 212, 212, 1);
+
+    a {
         color: rgb(255, 255, 255);
     }
 }

@@ -12,6 +12,7 @@ export type PageAction = {
   href?: string;
   paySrc?: string;
   note?: ReactNode;
+  aside?: ReactNode;
 };
 
 export type FileLink = {
@@ -26,7 +27,9 @@ type ProjectPageProps = {
   imageAlt?: string;
   children: ReactNode;
   files?: FileLink[];
+  beforeActions?: ReactNode;
   actions?: PageAction[];
+  stackActions?: boolean;
 };
 
 export function ProjectPage({
@@ -35,7 +38,9 @@ export function ProjectPage({
   imageAlt = "",
   children,
   files = [],
+  beforeActions,
   actions = [],
+  stackActions = false,
 }: ProjectPageProps) {
   const [openAction, setOpenAction] = useState<string | null>(null);
   const [mountedAction, setMountedAction] = useState<string | null>(null);
@@ -73,6 +78,7 @@ export function ProjectPage({
         <div className={styles.text}>
           <h2>{title}</h2>
           {children}
+          {beforeActions}
           {files.map((file) => (
             <div className={styles.link} key={file.href}>
               <Image src="/assets/pdf/download.svg" alt="Скачать" width={34} height={33} />
@@ -82,7 +88,7 @@ export function ProjectPage({
             </div>
           ))}
           {actions.length > 0 ? (
-            <div className={styles.paymentCards}>
+            <div className={`${styles.paymentCards} ${stackActions ? styles.paymentCardsStack : ""}`}>
               {actions.map((action) => {
                 if (action.href) {
                   return (
@@ -122,6 +128,7 @@ export function ProjectPage({
                         <span className={styles.paymentDetail}>{action.detail}</span>
                       ) : null}
                     </button>
+                    {action.aside ? <div className={styles.actionAside}>{action.aside}</div> : null}
                     <div
                       className={`${styles.paymentWidget} ${isOpen ? styles.paymentWidgetOpen : ""}`}
                     >

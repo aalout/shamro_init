@@ -1,0 +1,57 @@
+.inline {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-top: 28px;
+    margin: 0;
+    font-family: "Rubik medium";
+    font-size: 22px;
+    color: rgba(212, 212, 212, 1);
+}
+
+.badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 64px;
+    height: 44px;
+    padding: 0 10px;
+    border-radius: 10px;
+    background: #fff;
+    color: rgb(30, 63, 68);
+    font-family: "Rubik bold";
+    font-size: 22px;
+    line-height: 1;
+    letter-spacing: 0.4px;
+}
+
+.card {
+    position: static;
+    display: inline-flex;
+    margin-left: 14px;
+    vertical-align: middle;
+    align-items: center;
+    justify-content: center;
+    min-width: 56px;
+    height: 40px;
+    padding: 0 8px;
+    border-radius: 8px;
+    background: #fff;
+    color: rgb(30, 63, 68);
+    font-family: "Rubik bold";
+    font-size: 18px;
+    line-height: 1;
+    letter-spacing: 0;
+    text-shadow: none;
+    pointer-events: none;
+}
+
+@media (max-width: 800px) {
+    .inline {
+        font-size: 18px;
+    }
+
+    .card {
+        margin-left: 10px;
+    }
+}
